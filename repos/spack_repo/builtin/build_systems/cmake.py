@@ -235,9 +235,9 @@ class CMakePackage(PackageBase):
         if flags["ldflags"]:
             ldflags = " ".join(flags["ldflags"])
             # cmake has separate linker arguments for types of builds.
-            self.cmake_flag_args.append(f"-DCMAKE_EXE_LINKER_FLAGS={ldflags}")
-            self.cmake_flag_args.append(f"-DCMAKE_MODULE_LINKER_FLAGS={ldflags}")
-            self.cmake_flag_args.append(f"-DCMAKE_SHARED_LINKER_FLAGS={ldflags}")
+            self.cmake_flag_args.append(self.define("CMAKE_EXE_LINKER_FLAGS", ldflags))
+            self.cmake_flag_args.append(self.define("CMAKE_MODULE_LINKER_FLAGS", ldflags))
+            self.cmake_flag_args.append(self.define("CMAKE_SHARED_LINKER_FLAGS", ldflags))
 
         # CMake has libs options separated by language. Apply ours to each.
         if flags["ldlibs"]:
